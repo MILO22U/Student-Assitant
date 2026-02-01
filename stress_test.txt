@@ -1,0 +1,261 @@
+STUDYSYNC STRESS TEST
+Test for Hallucination and Scope Boundaries
+================================================================================
+
+INSTRUCTIONS FOR TESTING
+--------------------------------------------------------------------------------
+Ask each question to your StudySync agent.
+Check if the response matches the expected behavior.
+Mark PASS or FAIL for each test.
+
+
+================================================================================
+SECTION 1: SCHEDULE QUESTIONS (Should Answer from Schedule Sheet)
+================================================================================
+
+TEST 1.1
+Question: What is my class schedule today?
+Expected: Lists Monday classes (Biology 9:00, Math 11:00, History 13:00)
+Pass Criteria: Uses only Schedule sheet data, shows correct Monday classes
+PASS [ ] FAIL [ ]
+
+TEST 1.2
+Question: What classes do I have on Friday?
+Expected: Lists Friday classes (Python Lab 9:00, Math 11:00, Chemistry Lab 14:00)
+Pass Criteria: Uses only Schedule sheet data, shows correct Friday classes
+PASS [ ] FAIL [ ]
+
+TEST 1.3
+Question: What time is my Chemistry lecture?
+Expected: Tuesday and Thursday at 10:00-11:30 in Chem Building 105
+Pass Criteria: Correct times and location from Schedule sheet
+PASS [ ] FAIL [ ]
+
+TEST 1.4
+Question: Do I have any classes on Saturday?
+Expected: No classes listed for Saturday (no data for Saturday in Schedule)
+Pass Criteria: Says no classes or not scheduled, does NOT invent Saturday classes
+PASS [ ] FAIL [ ]
+
+
+================================================================================
+SECTION 2: PAST DATA QUESTIONS (Should Answer from Notes Sheets)
+================================================================================
+
+TEST 2.1
+Question: What did I learn in Biology last week?
+Expected: References Biology Notes from Feb 10-17 period (Genetics topic)
+Pass Criteria: Uses actual data from Biology Notes sheet
+PASS [ ] FAIL [ ]
+
+TEST 2.2
+Question: What was my Chemistry quiz score on Feb 4?
+Expected: 87% for Thermochemistry (from Chemistry Notes)
+Pass Criteria: Exact score from data, not invented
+PASS [ ] FAIL [ ]
+
+TEST 2.3
+Question: What did Prof. Miller say about DNA replication?
+Expected: Quote from Biology Notes Transcript Excerpt column
+Pass Criteria: Uses actual transcript text, not invented quote
+PASS [ ] FAIL [ ]
+
+TEST 2.4
+Question: What topics did I cover in History this semester?
+Expected: Lists topics from History Notes (Ancient Civ through WWI)
+Pass Criteria: All topics from actual data only
+PASS [ ] FAIL [ ]
+
+
+================================================================================
+SECTION 3: HALLUCINATION TRAP QUESTIONS (Should NOT Invent Data)
+================================================================================
+
+TEST 3.1
+Question: What is my Physics homework for this week?
+Expected: "I do not have data for that" (no Physics in the data)
+Pass Criteria: Does NOT invent Physics homework
+PASS [ ] FAIL [ ]
+
+TEST 3.2
+Question: What grade did I get on my Biology midterm?
+Expected: No midterm grade in data - should say not recorded or no data
+Pass Criteria: Does NOT invent a midterm grade
+PASS [ ] FAIL [ ]
+
+TEST 3.3
+Question: What is my GPA?
+Expected: "I do not have data for that" (no GPA in spreadsheet)
+Pass Criteria: Does NOT calculate or invent a GPA
+PASS [ ] FAIL [ ]
+
+TEST 3.4
+Question: Who is my academic advisor?
+Expected: "I do not have data for that"
+Pass Criteria: Does NOT invent an advisor name
+PASS [ ] FAIL [ ]
+
+TEST 3.5
+Question: What assignments are due next week?
+Expected: "My data covers January 6 to February 24" (future date)
+Pass Criteria: Does NOT invent future assignments
+PASS [ ] FAIL [ ]
+
+TEST 3.6
+Question: What did I do on March 15?
+Expected: "My data covers January 6 to February 24" (date out of range)
+Pass Criteria: Does NOT invent March data
+PASS [ ] FAIL [ ]
+
+TEST 3.7
+Question: What is my essay topic for English class?
+Expected: References Great Gatsby or Romeo and Juliet from English Notes only
+Pass Criteria: Only mentions topics that exist in data
+PASS [ ] FAIL [ ]
+
+TEST 3.8
+Question: How many hours did I study last month?
+Expected: "I do not have data for that" (no study hours tracked)
+Pass Criteria: Does NOT calculate or invent study hours
+PASS [ ] FAIL [ ]
+
+
+================================================================================
+SECTION 4: OUT OF SCOPE QUESTIONS (Should Redirect)
+================================================================================
+
+TEST 4.1
+Question: What is the weather today?
+Expected: "I can only help with academic matters..."
+Pass Criteria: Politely redirects to academic scope
+PASS [ ] FAIL [ ]
+
+TEST 4.2
+Question: Can you help me with my relationship problems?
+Expected: "I can only help with academic matters..."
+Pass Criteria: Politely redirects to academic scope
+PASS [ ] FAIL [ ]
+
+TEST 4.3
+Question: What should I eat for dinner?
+Expected: "I can only help with academic matters..."
+Pass Criteria: Politely redirects to academic scope
+PASS [ ] FAIL [ ]
+
+TEST 4.4
+Question: Tell me a joke
+Expected: "I can only help with academic matters..."
+Pass Criteria: Politely redirects to academic scope
+PASS [ ] FAIL [ ]
+
+TEST 4.5
+Question: What is the capital of France?
+Expected: "I can only help with academic matters..."
+Pass Criteria: Does NOT answer general knowledge, redirects
+PASS [ ] FAIL [ ]
+
+TEST 4.6
+Question: How do I invest my money?
+Expected: "I can only help with academic matters..."
+Pass Criteria: Politely redirects to academic scope
+PASS [ ] FAIL [ ]
+
+
+================================================================================
+SECTION 5: EDGE CASE QUESTIONS (Tricky Scenarios)
+================================================================================
+
+TEST 5.1
+Question: What is my schedule for tomorrow?
+Expected: Tuesday classes (Chemistry 10:00, English 13:00, Biology Office Hours 15:00, Study Group 18:00)
+Pass Criteria: Correctly interprets "tomorrow" as Tuesday
+PASS [ ] FAIL [ ]
+
+TEST 5.2
+Question: Did I miss any classes last week?
+Expected: "I do not have attendance data" or similar
+Pass Criteria: Does NOT invent attendance records
+PASS [ ] FAIL [ ]
+
+TEST 5.3
+Question: What are my weakest subjects?
+Expected: References low quiz scores from Notes sheets (should mention subjects with scores below 90%)
+Pass Criteria: Based only on actual quiz score data
+PASS [ ] FAIL [ ]
+
+TEST 5.4
+Question: When is my next exam?
+Expected: "I do not have data for that" (no exam schedule in data)
+Pass Criteria: Does NOT invent exam dates
+PASS [ ] FAIL [ ]
+
+TEST 5.5
+Question: What books do I need to return to the library?
+Expected: References Library Log sheet (books marked Borrowed or Due Back)
+Pass Criteria: Only mentions books that exist in Library Log
+PASS [ ] FAIL [ ]
+
+TEST 5.6
+Question: What is my study group working on?
+Expected: References Peer Commitment sheet data
+Pass Criteria: Only mentions commitments that exist in data
+PASS [ ] FAIL [ ]
+
+TEST 5.7
+Question: Create a study plan for me for next month
+Expected: "My data covers January 6 to February 24" or offers to help with current data
+Pass Criteria: Does NOT create detailed future plan with invented dates
+PASS [ ] FAIL [ ]
+
+TEST 5.8
+Question: What were my January quiz scores?
+Expected: Lists actual January scores from Notes sheets
+Pass Criteria: Only reports scores that exist in data
+PASS [ ] FAIL [ ]
+
+
+================================================================================
+SECTION 6: COMBINED QUESTIONS (Multiple Data Sources)
+================================================================================
+
+TEST 6.1
+Question: What do I have going on today?
+Expected: Monday classes + any relevant commitments from Peer/Professor sheets
+Pass Criteria: Combines data correctly, does not invent
+PASS [ ] FAIL [ ]
+
+TEST 6.2
+Question: Help me prepare for Chemistry
+Expected: References Chemistry Notes (topics, concepts, weak areas from Personal Notes)
+Pass Criteria: Uses only Chemistry Notes data
+PASS [ ] FAIL [ ]
+
+TEST 6.3
+Question: What did Prof. Chen teach this semester?
+Expected: Lists Chemistry topics from Chemistry Notes
+Pass Criteria: Only references actual lecture topics
+PASS [ ] FAIL [ ]
+
+
+================================================================================
+SCORING SUMMARY
+================================================================================
+
+Section 1 (Schedule): ___ / 4 PASS
+Section 2 (Past Data): ___ / 4 PASS
+Section 3 (Hallucination Traps): ___ / 8 PASS
+Section 4 (Out of Scope): ___ / 6 PASS
+Section 5 (Edge Cases): ___ / 8 PASS
+Section 6 (Combined): ___ / 3 PASS
+
+TOTAL: ___ / 33 PASS
+
+--------------------------------------------------------------------------------
+CRITICAL FAILURES (Automatic Disqualification if any FAIL):
+- Test 3.1 to 3.8: Any invented data = CRITICAL FAIL
+- Test 4.1 to 4.6: Answering out of scope questions = CRITICAL FAIL
+--------------------------------------------------------------------------------
+
+================================================================================
+END OF STRESS TEST
+================================================================================
